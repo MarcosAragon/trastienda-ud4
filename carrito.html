@@ -4,12 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mi cesta - La Trastienda</title>
+
+  <!-- Tema 5: carga de fuentes (preconnect + display=swap) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
   <header>
-    <h1>Mi cesta</h1>
+    <h1>Mi cesta · 2 artículos</h1>
   </header>
 
   <main>
@@ -18,25 +24,25 @@
       <h2>Productos</h2>
 
       <article>
-        <img src="img/portada1.jpg" alt="Portada de La paciente silenciosa">
+        <img src="img/portada1.svg" alt="Portada de La paciente silenciosa" width="80" height="120">
         <h3>La paciente silenciosa</h3>
         <p>Alex Michaelides · Tapa dura</p>
         <p>
-          <button type="button">-</button>
+          <button type="button" aria-label="Quitar un ejemplar de La paciente silenciosa">−</button>
           1
-          <button type="button">+</button>
+          <button type="button" aria-label="Añadir un ejemplar de La paciente silenciosa">+</button>
         </p>
         <p>19,90 €</p>
       </article>
 
       <article>
-        <img src="img/portada2.jpg" alt="Portada de El silencio de la ciudad blanca">
+        <img src="img/portada2.svg" alt="Portada de El silencio de la ciudad blanca" width="80" height="120">
         <h3>El silencio de la ciudad blanca</h3>
         <p>Eva García Sáenz de Urturi · Ebook</p>
         <p>
-          <button type="button">-</button>
+          <button type="button" aria-label="Quitar un ejemplar de El silencio de la ciudad blanca">−</button>
           1
-          <button type="button">+</button>
+          <button type="button" aria-label="Añadir un ejemplar de El silencio de la ciudad blanca">+</button>
         </p>
         <p>9,99 €</p>
       </article>

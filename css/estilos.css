@@ -1,4 +1,9 @@
+/* =========================================================
+   La Trastienda · estilos compartidos (index + carrito)
+   ========================================================= */
+
 :root {
+  /* ---------- Tema 4: escala primaria ---------- */
   --color-primary-50: #f5f3ff;
   --color-primary-100: #ede9fe;
   --color-primary-200: #ddd6fe;
@@ -10,6 +15,7 @@
   --color-primary-800: #5b21b6;
   --color-primary-900: #4c1d95;
 
+  /* ---------- Tema 4: escala neutra ---------- */
   --color-neutral-50: #f9fafb;
   --color-neutral-100: #f3f4f6;
   --color-neutral-200: #e5e7eb;
@@ -21,25 +27,75 @@
   --color-neutral-800: #1f2937;
   --color-neutral-900: #111827;
 
+  /* ---------- Tema 4: mapeo semántico ---------- */
   --bg-page: var(--color-neutral-50);
-  --bg-card: #ffffff;
+  --bg-surface: #ffffff;
   --text-main: var(--color-neutral-800);
   --text-muted: var(--color-neutral-500);
-
-  --brand: var(--color-primary-700);
   --border-subtle: var(--color-neutral-300);
+  --brand: var(--color-primary-700);
+  --brand-hover: var(--color-primary-800);
+  --focus-ring: var(--color-primary-400);
+
   --bg-header: var(--color-primary-100);
   --bg-highlight: #fef3c7;
 
+  /* Experimento oklch() (se usa en .badge) */
   --color-accent-oklch: oklch(0.55 0.22 292);
+
+  /* ---------- Tema 5: fuentes ---------- */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* ---------- Tema 5: escala tipográfica (rem) ---------- */
+  --text-xs: 0.75rem;    /* Caption (12 px) */
+  --text-sm: 0.875rem;   /* Body Small (14 px) */
+  --text-base: 1rem;     /* Body (16 px) */
+  --text-lg: 1.125rem;   /* H3 (18 px) */
+  --text-xl: 1.25rem;    /* H2 (20 px) */
+  --text-2xl: 1.5rem;    /* H1 (24 px) */
+  --text-3xl: 1.875rem;  /* Display (30 px) */
 }
 
+/* ---------- Base ---------- */
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
   color: var(--text-main);
   background-color: var(--bg-page);
 }
 
+main {
+  min-height: 100dvh;
+}
+
+p {
+  max-width: 65ch;
+}
+
+/* ---------- Tema 5: titulares ---------- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: var(--text-2xl);
+}
+
+h2 {
+  font-size: var(--text-xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
+}
+
+/* ---------- Cabecera ---------- */
 header {
   background-color: var(--bg-header);
 }
@@ -48,8 +104,17 @@ a {
   color: var(--brand);
 }
 
+/* Botones de icono (lupa y menú) */
+button[aria-label] {
+  background: none;
+  border: none;
+  font-size: var(--text-xl);
+  cursor: pointer;
+}
+
+/* ---------- Barra inferior (anidamiento nativo) ---------- */
 nav {
-  background-color: var(--bg-card);
+  background-color: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
 
   ul {
@@ -59,12 +124,18 @@ nav {
   }
 
   a {
-    color: var(--text-muted);
+    font-size: var(--text-sm);
     text-decoration: none;
 
+    /* Pestaña activa */
     &[aria-current="page"] {
       color: var(--brand);
       font-weight: 700;
+    }
+
+    /* Resto de enlaces */
+    &:not([aria-current="page"]) {
+      color: var(--text-muted);
     }
 
     &:hover {
@@ -72,69 +143,68 @@ nav {
     }
 
     &:focus-visible {
-      outline: 3px solid var(--brand);
+      outline: 3px solid var(--focus-ring);
       outline-offset: 2px;
     }
   }
 }
 
-article.card {
-  background-color: var(--bg-card);
+/* ---------- Tarjeta (solo variables semánticas) ---------- */
+.card {
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   color: var(--text-main);
 
-  h3 {
+  .card-title {
     color: var(--text-main);
   }
 
-  p:first-of-type {
+  .card-author {
+    font-size: var(--text-sm);
     color: var(--text-muted);
   }
 
-  p:nth-of-type(2) {
-    color: var(--text-main);
+  .card-price {
     font-weight: 700;
+    color: var(--text-main);
   }
 
   button {
     background-color: var(--brand);
-    color: var(--bg-card);
+    color: var(--bg-surface);
     border: 1px solid var(--brand);
     cursor: pointer;
 
     &:hover {
-      background-color: var(--color-primary-800);
+      background-color: var(--brand-hover);
+      border-color: var(--brand-hover);
     }
 
     &:focus-visible {
-      outline: 3px solid var(--color-primary-400);
+      outline: 3px solid var(--focus-ring);
       outline-offset: 2px;
     }
   }
 }
 
+/* Primera tarjeta de cada sección */
 h2 + .card {
   border-top: 4px solid var(--brand);
 }
 
+/* ---------- Badges ---------- */
 .badge {
   background-color: var(--color-accent-oklch);
   color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: bold;
+  font-size: var(--text-xs);
+  font-weight: 700;
 }
 
 .badge:empty {
   display: none;
 }
 
+/* Tarjetas con badge visible */
 article:has(.badge:not(:empty)) {
   background-color: var(--bg-highlight);
-}
-
-button[aria-label] {
-  background: none;
-  border: none;
-  font-size: 1.25rem;
-  cursor: pointer;
 }
