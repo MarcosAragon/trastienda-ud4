@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>La Trastienda</title>
 
-  <!-- Tema 5: carga de fuentes (preconnect + display=swap) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -15,9 +14,29 @@
 <body>
 
   <header>
-    <a href="index.html">La Trastienda</a>
-    <button type="button" aria-label="Buscar">🔍</button>
-    <button type="button" aria-label="Abrir menú">☰</button>
+    <a href="index.html" class="brand">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        <circle cx="12" cy="9.5" r="2" />
+        <path d="M12 11.5v2.5" />
+      </svg>
+      La Trastienda
+    </a>
+
+    <button type="button" aria-label="Buscar">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+    </button>
+
+    <button type="button" popovertarget="menu-drawer" aria-label="Abrir menú">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 6h16" />
+        <path d="M4 12h16" />
+        <path d="M4 18h16" />
+      </svg>
+    </button>
   </header>
 
   <main>
@@ -28,26 +47,30 @@
 
       <article class="card">
         <span class="badge">Más vendido</span>
-        <h3 class="card-title">La paciente silenciosa</h3>
+        <img class="card-cover" src="img/portada1.svg" alt="Portada de La paciente silenciosa" width="200" height="300">
+        <h3 class="card-title"><a href="detalle.html">La paciente silenciosa</a></h3>
         <p class="card-author">Alex Michaelides</p>
         <p class="card-price">19,90 €</p>
       </article>
 
       <article class="card">
-        <h3 class="card-title">La chica del tren</h3>
+        <img class="card-cover" src="img/portada3.svg" alt="Portada de La chica del tren" width="200" height="300">
+        <h3 class="card-title"><a href="detalle.html">La chica del tren</a></h3>
         <p class="card-author">Paula Hawkins</p>
         <p class="card-price">19,90 €</p>
       </article>
 
       <article class="card">
-        <h3 class="card-title">El guardián invisible</h3>
+        <img class="card-cover" src="img/portada4.svg" alt="Portada de El guardián invisible" width="200" height="300">
+        <h3 class="card-title"><a href="detalle.html">El guardián invisible</a></h3>
         <p class="card-author">Dolores Redondo</p>
         <p class="card-price">18,90 €</p>
       </article>
 
       <article class="card">
         <span class="badge"></span>
-        <h3 class="card-title">La novia gitana</h3>
+        <img class="card-cover" src="img/portada5.svg" alt="Portada de La novia gitana" width="200" height="300">
+        <h3 class="card-title"><a href="detalle.html">La novia gitana</a></h3>
         <p class="card-author">Antonio Garrido</p>
         <p class="card-price">21,90 €</p>
       </article>
@@ -57,25 +80,28 @@
       <h2>Recomendados</h2>
 
       <article class="card">
-        <span class="badge">Edición firmada</span>
-        <h3 class="card-title">El silencio de la ciudad blanca</h3>
+        <span class="badge badge--featured">Edición firmada</span>
+        <img class="card-cover" src="img/portada2.svg" alt="Portada de El silencio de la ciudad blanca" width="200" height="300">
+        <h3 class="card-title"><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
         <p class="card-author">Eva García Sáenz de Urturi</p>
         <p class="card-price">20,90 €</p>
-        <button type="button">Añadir a la cesta</button>
+        <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
 
       <article class="card">
-        <h3 class="card-title">La chica del tren</h3>
+        <img class="card-cover" src="img/portada3.svg" alt="Portada de La chica del tren" width="200" height="300">
+        <h3 class="card-title"><a href="detalle.html">La chica del tren</a></h3>
         <p class="card-author">Paula Hawkins</p>
         <p class="card-price">19,90 €</p>
-        <button type="button">Añadir a la cesta</button>
+        <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
 
       <article class="card">
-        <h3 class="card-title">El guardián invisible</h3>
+        <img class="card-cover" src="img/portada4.svg" alt="Portada de El guardián invisible" width="200" height="300">
+        <h3 class="card-title"><a href="detalle.html">El guardián invisible</a></h3>
         <p class="card-author">Dolores Redondo</p>
         <p class="card-price">18,90 €</p>
-        <button type="button">Añadir a la cesta</button>
+        <button type="button" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
       </article>
     </section>
   </main>
@@ -88,6 +114,33 @@
       <li><a href="#">Perfil</a></li>
     </ul>
   </nav>
+
+  <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+    <button type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">✕</button>
+    <p class="brand">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+        <circle cx="12" cy="9.5" r="2" />
+        <path d="M12 11.5v2.5" />
+      </svg>
+      La Trastienda
+    </p>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="#">Explorar</a></li>
+      <li><a href="carrito.html">Cesta</a></li>
+      <li><a href="#">Perfil</a></li>
+    </ul>
+  </aside>
+
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+    <a href="carrito.html">Ir a la cesta</a>
+    <form method="dialog">
+      <button type="submit" class="btn-primary">Seguir comprando</button>
+    </form>
+  </dialog>
 
 </body>
 </html>
